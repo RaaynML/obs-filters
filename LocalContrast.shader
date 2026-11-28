@@ -1,5 +1,14 @@
+//Based on LocalContrast.fx from Reshade
+//Original: All rights (c) 2020 Jakub Maksymilian Fober (the Author) provided under the Creative Commons CC BY-SA 3.0
+
 #define LC_BLOCK 8
 #define LC_SAMPLES 4
+
+sampler_state textureSampler {
+	Filter    = MIN_LINEAR_MAG_MIP_POINT;
+	AddressU  = Mirror;
+	AddressV  = Mirror;
+};
 
 uniform bool CorrectGamma<
 	string label = "Perform gamma correction";
@@ -9,7 +18,7 @@ uniform int ContrastLimit<
 	string label = "Contrast limit";
 	string widget_type = "slider";
 	float minimum = 0.0;
-	float maximum = 63.0;
+	float maximum = 64.0;
 	float step = 1.0;
 > = 40;
 
@@ -68,9 +77,7 @@ float4 mainImage(VertData v_in) : TARGET {
 		y = lerp(y, curveWeight(y), curveAmount);
 	}
 
-	float3 result = float3(
-		y + 1.28033 * v, y - 0.21482 * u - 0.38059 * v, y + 2.12798 * u
-	);
+	float3 result = float3( (y + 1.28033 * v), (y - 0.21482 * u - 0.38059 * v), (y + 2.12798 * u) );
 
 	return float4(result, source.a);
 }
