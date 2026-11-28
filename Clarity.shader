@@ -10,6 +10,12 @@ uniform float ClarityDarkIntensity = 0.42;
 uniform float ClarityLightIntensity = 0.24;
 uniform bool ClarityViewMask = false;
 
+sampler_state textureSampler {
+	Filter    = MIN_LINEAR_MAG_MIP_POINT;
+	AddressU  = Mirror;
+	AddressV  = Mirror;
+};
+
 float sampleLuma(float2 uv){
 	float3 rgb = image.Sample(textureSampler, uv).rgb;
 	return dot( rgb, float3( 0.32786885 , 0.655737705 , 0.0163934436 ) );
